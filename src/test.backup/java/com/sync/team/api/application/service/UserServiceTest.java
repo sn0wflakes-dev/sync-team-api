@@ -4,8 +4,10 @@ import com.sync.team.api.adapter.outbound.database.jpa.entity.UserEntity;
 import com.sync.team.api.adapter.outbound.database.jpa.repository.UserJpaRepository;
 import com.sync.team.api.application.inbound.command.UserRegisterCommand;
 import com.sync.team.api.application.inbound.query.UserRegisterQuery;
+import com.sync.team.api.application.outbound.event.DomainEventPublisher;
 import com.sync.team.api.application.outbound.repository.UserRepository;
 import com.sync.team.api.application.util.TestDataFactory;
+import com.sync.team.api.core.domain.event.UserRegisteredEvent;
 import com.sync.team.api.core.domain.user.*;
 import com.sync.team.api.core.exception.user.EmailAlreadyExist;
 import com.sync.team.api.core.exception.user.UsernameAlreadyExist;
@@ -38,6 +40,9 @@ public class UserServiceTest {
     @Mock
     private PasswordEncoder passwordEncoder;
 
+    @Mock
+    private DomainEventPublisher eventPublisher;
+
     @InjectMocks
     private UserService userService;
 
@@ -65,14 +70,17 @@ public class UserServiceTest {
 
         // Assert
         assertNotNull(result);
+        assertNotNull(result.id());
         assertEquals(command.username().getValue(), result.username().getValue());
         assertEquals(command.name().getFirstName(), result.name().getFirstName());
         assertEquals(command.name().getLastName(), result.name().getLastName());
+        assertEquals(command.email().getValue(), result.email().getValue());
 
         verify(passwordEncoder).encode(command.password().getValue());
         verify(userRepository).addUser(any(User.class));
         verify(userJpaRepository).findByUsername(command.username().getValue());
         verify(userJpaRepository).findByEmail(command.email().getValue());
+        verify(eventPublisher).publish(any(UserRegisteredEvent.class));
     }
 
     @Test

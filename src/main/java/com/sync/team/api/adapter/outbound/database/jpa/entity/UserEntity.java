@@ -30,6 +30,9 @@ public class UserEntity {
     @Column(name = "email")
     private String email;
 
+    @Column(name = "is_verified")
+    private Boolean isVerified;
+
     @Column(name = "created_at")
     private OffsetDateTime createdAt;
 

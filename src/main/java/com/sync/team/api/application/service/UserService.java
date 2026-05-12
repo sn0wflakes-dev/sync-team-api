@@ -5,7 +5,9 @@ import com.sync.team.api.application.inbound.UserUseCase;
 import com.sync.team.api.application.inbound.command.UserRegisterCommand;
 import com.sync.team.api.application.inbound.mapper.UserMapper;
 import com.sync.team.api.application.inbound.query.UserRegisterQuery;
+import com.sync.team.api.application.outbound.event.DomainEventPublisher;
 import com.sync.team.api.application.outbound.repository.UserRepository;
+import com.sync.team.api.core.domain.event.UserRegisteredEvent;
 import com.sync.team.api.core.domain.user.HashedPassword;
 import com.sync.team.api.core.domain.user.User;
 import com.sync.team.api.core.exception.user.EmailAlreadyExist;
@@ -15,6 +17,8 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+
 @Service
 public class UserService implements UserUseCase {
 
@@ -23,11 +27,13 @@ public class UserService implements UserUseCase {
     private final UserRepository userRepository;
     private final UserJpaRepository userJpaRepository;
     private final PasswordEncoder passwordEncoder;
+    private final DomainEventPublisher eventPublisher;
 
-    public UserService(UserRepository userRepository, UserJpaRepository userJpaRepository, PasswordEncoder passwordEncoder) {
+    public UserService(UserRepository userRepository, UserJpaRepository userJpaRepository, PasswordEncoder passwordEncoder, DomainEventPublisher eventPublisher) {
         this.userRepository = userRepository;
         this.userJpaRepository = userJpaRepository;
         this.passwordEncoder = passwordEncoder;
+        this.eventPublisher = eventPublisher;
     }
 
     @Override
@@ -50,6 +56,16 @@ public class UserService implements UserUseCase {
             User user = UserMapper.registerCommandToDomain(command, HashedPassword.of(passwordHash));
 
             UserRegisterQuery userRegisterQuery = UserMapper.userDomainToRegisterQuery(userRepository.addUser(user));
+
+            UserRegisteredEvent event = UserRegisteredEvent.builder()
+                    .userId(userRegisterQuery.id())
+                    .username(userRegisterQuery.username())
+                    .email(userRegisterQuery.email())
+                    .name(userRegisterQuery.name())
+                    .registeredAt(LocalDateTime.now())
+                    .build();
+
+            eventPublisher.publish(event);
 
             log.info("Success adding user with username : {}", userRegisterQuery.username().getValue());
 

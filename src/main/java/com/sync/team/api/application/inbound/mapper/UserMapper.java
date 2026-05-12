@@ -17,8 +17,10 @@ public class UserMapper {
 
     public static UserRegisterQuery userDomainToRegisterQuery(User user) {
         return new UserRegisterQuery(
+                user.getId(),
                 user.getUsername(),
-                user.getName()
+                user.getName(),
+                user.getEmail()
         );
     }
 }
