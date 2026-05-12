@@ -1,5 +1,6 @@
 package com.sync.team.api.core.domain.user;
 
+import java.util.Objects;
 import java.util.UUID;
 
 public class SyncTeamId {
@@ -22,5 +23,25 @@ public class SyncTeamId {
 
     public String getValue() {
         return value;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        SyncTeamId that = (SyncTeamId) obj;
+        return Objects.equals(value, that.value);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(value);
+    }
+
+    @Override
+    public String toString() {
+        return "SyncTeamId{" +
+                "value='" + value + '\'' +
+                '}';
     }
 }
