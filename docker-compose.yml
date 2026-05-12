@@ -1,0 +1,126 @@
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: syncteam-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: syncteamdb
+      POSTGRES_USER: devadmin
+      POSTGRES_PASSWORD: devadmin
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/init-db:/docker-entrypoint-initdb.d
+    ports:
+      - "5433:5432"
+    networks:
+      - syncteam-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devadmin -d syncteamdb"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: syncteam-redis
+    restart: unless-stopped
+    command: redis-server --requirepass devadmin --appendonly yes
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6380:6379"
+    networks:
+      - syncteam-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # SyncTeam API Application
+  syncteam-api:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: syncteam-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      # Database Configuration
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/syncteamdb?currentSchema=syncteam
+      SPRING_DATASOURCE_USERNAME: devadmin
+      SPRING_DATASOURCE_PASSWORD: devadmin
+      
+      # Redis Configuration
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      SPRING_DATA_REDIS_PASSWORD: devadmin
+      
+      # Mail Configuration (using environment variables for security)
+      SPRING_MAIL_HOST: smtp.gmail.com
+      SPRING_MAIL_PORT: 587
+      SPRING_MAIL_USERNAME: ${MAIL_USERNAME:-sync.team.development@gmail.com}
+      SPRING_MAIL_PASSWORD: ${MAIL_PASSWORD:-"jxkv utzm rrbc ikmc"}
+      
+      # Application Configuration
+      SPRING_PROFILES_ACTIVE: docker
+      JAVA_OPTS: "-Xms512m -Xmx1024m"
+      
+      # Logging
+      LOGGING_LEVEL_COM_SYNC_TEAM_API: DEBUG
+      LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_SECURITY: DEBUG
+      
+    ports:
+      - "8081:8080"
+    networks:
+      - syncteam-network
+    volumes:
+      - app_logs:/app/logs
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 60s
+      timeout: 30s
+      retries: 3
+      start_period: 60s
+
+  # pgAdmin (Database Administration Tool)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: syncteam-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@syncteam.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    ports:
+      - "5051:80"
+    networks:
+      - syncteam-network
+    depends_on:
+      - postgres
+
+networks:
+  syncteam-network:
+    driver: bridge
+    name: syncteam-network
+
+volumes:
+  postgres_data:
+    name: syncteam-postgres-data
+  redis_data:
+    name: syncteam-redis-data
+  pgadmin_data:
+    name: syncteam-pgadmin-data
+  app_logs:
+    name: syncteam-app-logs

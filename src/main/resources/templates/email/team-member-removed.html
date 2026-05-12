@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Membership Update - SyncTeam</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #4A90E2;
+            margin-bottom: 10px;
+        }
+        .status-info {
+            background-color: #fff3cd;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+        }
+        .suggestions {
+            background-color: #e8f4f8;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #17a2b8;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #4A90E2;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">SyncTeam</div>
+            <h1>📋 Team Membership Update</h1>
+        </div>
+        
+        <p>Hi <strong th:text="${username}">User</strong>,</p>
+        
+        <p>We're writing to inform you about a change in your team membership.</p>
+        
+        <div class="status-info">
+            <h3>📢 Membership Status Update</h3>
+            <p>You have been removed from the team <strong th:text="${teamName}">Team Name</strong> by <span th:text="${ownerName}">Team Owner</span>.</p>
+        </div>
+        
+        <p>While your time with this particular team has ended, there are still many opportunities available to you on SyncTeam:</p>
+        
+        <div class="suggestions">
+            <h3>🚀 Keep Moving Forward</h3>
+            <p>• Join other teams that match your interests and goals</p>
+            <p>• Create your own team and lead a new project</p>
+            <p>• Continue working on individual projects</p>
+            <p>• Connect with other members in the community</p>
+            <p>• Build your profile and showcase your skills</p>
+        </div>
+        
+        <div style="text-align: center;">
+            <a href="#" class="cta-button">🔍 Explore New Teams</a>
+        </div>
+        
+        <div class="footer">
+            <p>Every ending is a new beginning. We're here to support your journey.</p>
+            <hr>
+            <p><small>If you have questions about this change, please contact our support team or reach out to the team owner directly.</small></p>
+        </div>
+    </div>
+</body>
+</html>

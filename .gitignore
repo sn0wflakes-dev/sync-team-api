@@ -4,6 +4,7 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 **/*.yaml
+REQUIREMENT.md
 
 ### STS ###
 .apt_generated

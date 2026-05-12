@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Request Update - SyncTeam</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #4A90E2;
+            margin-bottom: 10px;
+        }
+        .status-info {
+            background-color: #f8d7da;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #dc3545;
+        }
+        .suggestions {
+            background-color: #e8f4f8;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #17a2b8;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #4A90E2;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">SyncTeam</div>
+            <h1>📩 Update on Your Join Request</h1>
+        </div>
+        
+        <p>Hi <strong th:text="${username}">User</strong>,</p>
+        
+        <p>Thank you for your interest in joining <strong th:text="${teamName}">Team Name</strong>.</p>
+        
+        <div class="status-info">
+            <h3>📋 Request Status Update</h3>
+            <p>Unfortunately, your request to join <strong th:text="${teamName}">Team Name</strong> was not approved at this time.</p>
+        </div>
+        
+        <p>While this particular opportunity didn't work out, we encourage you to:</p>
+        
+        <div class="suggestions">
+            <h3>🔍 What's Next?</h3>
+            <p>• Explore other teams that match your interests and skills</p>
+            <p>• Create your own team and invite others to join</p>
+            <p>• Build your profile and showcase your projects</p>
+            <p>• Connect with other members in the SyncTeam community</p>
+        </div>
+        
+        <div style="text-align: center;">
+            <a href="#" class="cta-button">🔍 Explore Other Teams</a>
+        </div>
+        
+        <div class="footer">
+            <p>Don't give up! The right team is out there waiting for you.</p>
+            <hr>
+            <p><small>Keep building, keep connecting, and keep growing with SyncTeam.</small></p>
+        </div>
+    </div>
+</body>
+</html>
