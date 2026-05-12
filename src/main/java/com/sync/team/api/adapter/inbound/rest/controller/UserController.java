@@ -13,12 +13,20 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
+@Tag(name = "User Management", description = "User registration and account management APIs")
 @RestController
-@RequestMapping("/api/v1/users")
+@RequestMapping("/api/users")
 public class UserController {
 
     private final ValidationService validationService;
@@ -29,8 +37,31 @@ public class UserController {
         this.userUseCase = userUseCase;
     }
 
+    @Operation(
+            summary = "Register new user",
+            description = "Creates a new user account with email verification and welcome notification"
+    )
+    @ApiResponses(value = {
+            @ApiResponse(
+                    responseCode = "201", 
+                    description = "User registered successfully",
+                    content = @Content(
+                            mediaType = "application/json",
+                            schema = @Schema(implementation = WebResponse.class)
+                    )
+            ),
+            @ApiResponse(
+                    responseCode = "400", 
+                    description = "Validation failed or invalid request data"
+            ),
+            @ApiResponse(
+                    responseCode = "409", 
+                    description = "Username or email already exists"
+            )
+    })
     @PostMapping("/register")
     public ResponseEntity<WebResponse<UserRegisterResponse>> registerUser(
+            @Parameter(description = "User registration data", required = true)
             @Valid @RequestBody UserRegisterRequest request,
             HttpServletRequest httpServletRequest
     ) {

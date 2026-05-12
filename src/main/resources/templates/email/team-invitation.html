@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Invitation - SyncTeam</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #4A90E2;
+            margin-bottom: 10px;
+        }
+        .team-info {
+            background-color: #e8f4f8;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #4A90E2;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #28a745;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 20px 10px 20px 0;
+        }
+        .decline-button {
+            display: inline-block;
+            background-color: #6c757d;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">SyncTeam</div>
+            <h1>You're Invited to Join a Team!</h1>
+        </div>
+        
+        <p>Hi <strong th:text="${inviteeName}">User</strong>,</p>
+        
+        <p><strong th:text="${inviterName}">Inviter</strong> has invited you to join their team on SyncTeam.</p>
+        
+        <div class="team-info">
+            <h3><span th:text="${teamName}">Team Name</span></h3>
+            <p th:if="${teamDescription}"><strong>Description:</strong> <span th:text="${teamDescription}">Team Description</span></p>
+            <p><strong>Team Size:</strong> <span th:text="${memberCount}">5</span> member(s)</p>
+            <p><strong>Invited by:</strong> <span th:text="${inviterName}">Inviter Name</span></p>
+        </div>
+        
+        <p>Join this team to collaborate on projects, share resources, and work together towards common goals.</p>
+        
+        <div style="text-align: center;">
+            <a th:href="${acceptLink}" class="cta-button">Accept Invitation</a>
+            <a th:href="${declineLink}" class="decline-button">Decline</a>
+        </div>
+        
+        <div th:if="${message}">
+            <h3>Personal Message:</h3>
+            <p style="font-style: italic; background-color: #f8f9fa; padding: 15px; border-radius: 5px;" th:text="${message}">Personal message from the inviter</p>
+        </div>
+        
+        <div class="footer">
+            <p>This invitation will expire in <span th:text="${expirationDays}">7</span> days.</p>
+            <hr>
+            <p><small>If you don't want to receive team invitations, you can update your notification preferences in your account settings.</small></p>
+        </div>
+    </div>
+</body>
+</html>

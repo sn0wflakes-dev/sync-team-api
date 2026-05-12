@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Team Member - SyncTeam</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #4A90E2;
+            margin-bottom: 10px;
+        }
+        .member-info {
+            background-color: #d1ecf1;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #17a2b8;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #28a745;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">SyncTeam</div>
+            <h1>👋 New Team Member Joined!</h1>
+        </div>
+        
+        <p>Hi Team Member,</p>
+        
+        <p>Great news! Your team <strong th:text="${teamName}">Team Name</strong> has a new member!</p>
+        
+        <div class="member-info">
+            <h3>🎉 Welcome Our New Team Member</h3>
+            <p><strong>New Member:</strong> <span th:text="${newMemberName}">New Member Name</span></p>
+            <p><strong>Team:</strong> <span th:text="${teamName}">Team Name</span></p>
+            <p><strong>Joined:</strong> Just now</p>
+        </div>
+        
+        <p>Please join us in welcoming our new team member! Consider:</p>
+        
+        <ul>
+            <li>📝 Introducing yourself and sharing your role in the team</li>
+            <li>🔗 Sharing relevant resources and project information</li>
+            <li>💬 Starting conversations to help them get integrated</li>
+            <li>🎯 Involving them in ongoing discussions and activities</li>
+        </ul>
+        
+        <div style="text-align: center;">
+            <a href="#" class="cta-button">👥 View Team Dashboard</a>
+        </div>
+        
+        <div class="footer">
+            <p>Together we can achieve more! Let's make our new member feel at home.</p>
+            <hr>
+            <p><small>You're receiving this email because you're a member of <span th:text="${teamName}">Team Name</span>.</small></p>
+        </div>
+    </div>
+</body>
+</html>

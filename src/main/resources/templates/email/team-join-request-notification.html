@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Join Request - SyncTeam</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #4A90E2;
+            margin-bottom: 10px;
+        }
+        .request-info {
+            background-color: #fff3cd;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #28a745;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 20px 10px 20px 0;
+        }
+        .decline-button {
+            display: inline-block;
+            background-color: #dc3545;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">SyncTeam</div>
+            <h1>📋 New Team Join Request</h1>
+        </div>
+        
+        <p>Hi <strong th:text="${ownerName}">Team Owner</strong>,</p>
+        
+        <p>You have a new join request for your team <strong th:text="${teamName}">Team Name</strong>!</p>
+        
+        <div class="request-info">
+            <h3>👤 Request Details</h3>
+            <p><strong>Username:</strong> <span th:text="${username}">Username</span></p>
+            <p><strong>Team:</strong> <span th:text="${teamName}">Team Name</span></p>
+            <p><strong>Request Time:</strong> Now</p>
+        </div>
+        
+        <p>Please review this request and take appropriate action:</p>
+        
+        <div style="text-align: center;">
+            <a href="#" class="cta-button">✅ Accept Request</a>
+            <a href="#" class="decline-button">❌ Decline Request</a>
+        </div>
+        
+        <div class="footer">
+            <p>You can also manage team requests directly from your SyncTeam dashboard.</p>
+            <hr>
+            <p><small>You're receiving this email because you're the owner of this team.</small></p>
+        </div>
+    </div>
+</body>
+</html>
